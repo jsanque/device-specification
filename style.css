@@ -1,15 +1,54 @@
 :root {
   color-scheme: dark;
   --page: #0b1019;
+  --page-raised: #18263a;
   --surface: #151d29;
+  --line: #293445;
+  --nav: rgba(11, 16, 25, 0.8);
   --text: #f5f7fa;
   --muted: #aab4c4;
+
+  /* Accent is reserved for links, buttons, and active or focused states. */
   --accent: #ffdb4d;
+  --accent-hover: #ffe680;
+  --on-accent: #17200c;
+  --accent-text: #ffdb4d;
+
+  /* Spacing: multiples of 8px. */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+
+  /* Type: small, body (1rem), large, heading, plus the hero title. */
+  --type-sm: 0.875rem;
+  --type-lg: 1.25rem;
+  --type-heading: clamp(2rem, 4vw, 3rem);
+  --type-hero: clamp(2.75rem, 8vw, 6rem);
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+[data-bs-theme="light"] {
+  color-scheme: light;
+  --page: #f5f7fb;
+  --page-raised: #dce6f3;
+  --surface: #ffffff;
+  --line: #d3dbe6;
+  --nav: rgba(245, 247, 251, 0.8);
+  --text: #121a26;
+  --muted: #4d5a6d;
+  --accent-hover: #f5cb2e;
+  /* Yellow text is unreadable on white, so links use a darker shade. */
+  --accent-text: #7a5b00;
+}
+
+html { scroll-padding-top: 5rem; }
+
+/* Bootstrap sets smooth scrolling by default; respect reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
@@ -21,103 +60,193 @@ body {
 
 a { text-decoration: none; }
 
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+/* Bootstrap turns outlines off on these, so they need a stronger selector. */
+.hero-button:focus-visible,
+.spec-tabs .nav-link:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; box-shadow: none; }
+/* Only focused by the skip link, where an outline around the page adds nothing. */
+main:focus { outline: none; }
+.tab-pane { border-radius: 1rem; }
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.625rem 1rem;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.skip-link:focus { transform: none; }
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .site-nav {
   position: absolute;
   z-index: 1;
   width: 100%;
-  padding: 1rem 0;
-  background: rgba(11, 16, 25, 0.8);
+  padding: var(--space-1) 0;
+  background: var(--nav);
 }
 
 .site-nav .navbar-brand,
 .site-nav .navbar-brand:hover,
 .site-nav .navbar-brand:focus {
-  color: #ffdb4d;
-  font-size: 1.35rem;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--accent-text);
+  font-size: var(--type-lg);
+  font-weight: 700;
 }
-.eyebrow { color: var(--accent); }
 
+.theme-toggle {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { background: var(--surface); }
+.theme-toggle .icon-to-dark,
+[data-bs-theme="light"] .theme-toggle .icon-to-light { display: none; }
+[data-bs-theme="light"] .theme-toggle .icon-to-dark { display: block; }
+
+/* Base styles target phones; larger screens are layered on below. */
 .hero-section {
   display: flex;
-  min-height: 100vh;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(135deg, #0b1019, #18263a);
+  background: linear-gradient(135deg, var(--page), var(--page-raised));
 }
 
-.hero-content { padding-top: 6rem; padding-bottom: 3rem; }
-.hero-copy h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; }
-.hero-copy h1 span { color: var(--accent); }
-.hero-description { max-width: 30rem; color: var(--muted); line-height: 1.7; }
-.hero-button { margin-top: 1rem; }
-.hero-product { display: flex; min-height: 25rem; align-items: center; flex-direction: column; }
-.hero-phone { width: min(100%, 480px); max-height: 65vh; object-fit: contain; }
-.hero-caption, .hero-index { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.12em; }
-.hero-index { position: absolute; right: 2rem; bottom: 1rem; }
+.hero-content { padding-top: var(--space-12); padding-bottom: var(--space-6); }
+.hero-copy { text-align: center; }
+.hero-copy h1 { margin-bottom: var(--space-2); color: var(--muted); font-size: var(--type-hero); font-weight: 700; }
+.hero-copy h1 span { color: var(--text); }
+.hero-description { max-width: 30rem; margin: 0 auto var(--space-3); color: var(--muted); line-height: 1.7; }
 
-.specs-section { padding: 6rem 0; }
-.specs-layout {
+.hero-button {
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: 0.625rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-color: var(--on-accent);
+  --bs-btn-bg: var(--accent);
+  --bs-btn-hover-color: var(--on-accent);
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-active-color: var(--on-accent);
+  --bs-btn-active-bg: var(--accent-hover);
+}
+
+.hero-product { display: flex; align-items: center; flex-direction: column; }
+.hero-phone { width: min(100%, 480px); height: auto; max-height: 40vh; object-fit: contain; }
+.hero-caption { margin-top: var(--space-1); color: var(--muted); font-size: var(--type-sm); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.key-specs {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 4rem;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
 }
-.sticky-product { position: sticky; top: 3rem; }
-.sticky-product h2, .specs-title { font-weight: 700; }
-.sticky-product h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
-.sticky-product h2 span { color: var(--accent); }
-.specs-phone { display: block; width: min(100%, 350px); max-height: 55vh; margin: 1rem auto; object-fit: contain; }
+.key-specs > :first-child { grid-column: 1 / -1; }
+.key-specs dt { color: var(--muted); font-size: var(--type-sm); font-weight: 400; }
+.key-specs dd { margin: 0; font-size: var(--type-lg); font-weight: 700; }
+
+.specs-section { padding: var(--space-8) 0; }
+.specs-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.sticky-product { text-align: center; }
+.sticky-product h2, .specs-title { font-size: var(--type-heading); font-weight: 700; }
+.sticky-product h2 span { color: var(--muted); }
+.specs-phone { display: block; width: min(70%, 300px); height: auto; max-height: 38vh; margin: var(--space-2) auto; object-fit: contain; }
 .rail-note, .specs-intro { color: var(--muted); }
-.rail-note { text-align: center; }
-.specs-title { font-size: clamp(2rem, 5vw, 3.5rem); }
+.rail-note { font-size: var(--type-sm); letter-spacing: 0.08em; text-align: center; text-transform: uppercase; }
 
+/* Tabs wrap on phones so every category stays visible. */
 .spec-tabs {
-  gap: 0.35rem;
-  margin: 1.5rem 0;
-  padding: 0.35rem;
-  overflow-x: auto;
-  border: 1px solid #293445;
-  border-radius: 2rem;
+  gap: var(--space-1);
+  margin: var(--space-3) 0;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
 }
-.spec-tabs .nav-link { color: var(--muted); white-space: nowrap; }
-.spec-tabs .nav-link.active { background: var(--accent); color: #17200c; }
-.tab-content { min-height: 22rem; }
-
-.spec-card {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) auto;
-  gap: 1rem;
+.spec-tabs .nav-item { flex: 1 1 auto; }
+.spec-tabs .nav-link {
+  display: flex;
+  width: 100%;
+  padding: var(--space-1);
   align-items: center;
-  margin-bottom: 1rem;
-  padding: 1.25rem;
-  border: 1px solid #293445;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  font-size: var(--type-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.spec-tabs .nav-link:hover { background: var(--surface); color: var(--text); }
+.spec-tabs .nav-link.active { background: var(--accent); color: var(--on-accent); }
+
+.spec-group {
+  padding: var(--space-3);
+  border: 1px solid var(--line);
   border-radius: 1rem;
   background: var(--surface);
 }
-.spec-number { color: var(--muted); font-size: 0.75rem; }
-.spec-card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
-.spec-card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
-.spec-value { color: var(--accent); font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 700; white-space: nowrap; }
-.spec-value span { font-size: 0.6em; }
+.spec-group h3 { margin: 0 0 var(--space-1); font-size: var(--type-lg); font-weight: 700; }
+.spec-group p { margin: 0 0 var(--space-2); color: var(--muted); font-size: var(--type-sm); line-height: 1.6; }
 
-.site-footer { padding: 1.5rem 0; border-top: 1px solid #293445; color: var(--muted); font-size: 0.85rem; }
-.site-footer a { color: var(--text); }
+.spec-list { margin: 0; }
+.spec-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line);
+}
+.spec-list > :last-child { padding-bottom: 0; }
+.spec-list dt { color: var(--muted); font-weight: 400; }
+.spec-list dd { margin: 0; font-weight: 600; }
 
-@media (max-width: 991.98px) {
-  .hero-section { min-height: auto; }
-  .hero-copy { text-align: center; }
-  .hero-description { margin-right: auto; margin-left: auto; }
-  .hero-product { min-height: 20rem; }
-  .hero-phone { max-height: 50vh; }
-  .specs-layout { grid-template-columns: 1fr; gap: 2rem; }
-  .sticky-product { position: static; text-align: center; }
-  .specs-phone { width: min(70%, 300px); max-height: 38vh; }
+.site-footer { padding: var(--space-3) 0; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--type-sm); }
+
+@media (min-width: 576px) {
+  .key-specs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .key-specs > * { grid-column: span 2; }
+  .key-specs > :first-child,
+  .key-specs > :nth-child(2) { grid-column: span 3; }
+  .specs-section { padding: var(--space-12) 0; }
 }
 
-@media (max-width: 575.98px) {
-  .hero-copy h1 { font-size: 3.2rem; }
-  .specs-section { padding: 4rem 0; }
-  .spec-card { grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.65rem; }
-  .spec-value { grid-column: 2; }
-  .tab-content { min-height: 0; }
+@media (min-width: 992px) {
+  .hero-section { min-height: 100vh; }
+  .hero-copy { text-align: left; }
+  .hero-description { margin-left: 0; }
+  .hero-phone { max-height: 52vh; }
+  .key-specs { grid-template-columns: repeat(5, auto); justify-content: space-between; }
+  .key-specs > *,
+  .key-specs > :first-child,
+  .key-specs > :nth-child(2) { grid-column: auto; }
+  .specs-layout { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-8); align-items: start; }
+  .sticky-product { position: sticky; top: var(--space-6); text-align: left; }
+  .specs-phone { width: min(100%, 350px); max-height: 55vh; }
+  /* Keeps the page from jumping when switching between short and long tabs. */
+  .tab-content { min-height: 27rem; }
 }

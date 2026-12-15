@@ -1,38 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Realme 7 specifications: 90Hz FHD+ display, Helio G95 processor, 8GB of RAM, 64MP quad camera, and a 5000mAh battery.">
   <title>Realme 7 | Specifications</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply the saved theme before the page paints, so it doesn't flash.
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.bsTheme = 'light';
+    } catch (error) { /* Storage is unavailable: keep the default theme. */ }
+  </script>
 </head>
 
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark site-nav">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared icon set: 24px grid, outline style. -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="icon-display" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="icon-performance" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 6V2.5M15 6V2.5M9 21.5V18M15 21.5V18M6 9H2.5M6 15H2.5M21.5 9H18M21.5 15H18"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4 7h3.5L9 4.5h6L16.5 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="icon-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10.5v3M6 10.5v3M9.5 10.5v3M13 10.5v3"/></symbol>
+    <symbol id="icon-essentials" viewBox="0 0 24 24"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  </svg>
+
+  <nav class="navbar navbar-expand-lg site-nav" aria-label="Main">
     <div class="container">
       <a class="navbar-brand" href="https://www.realme.com/ph/">Realme</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" hidden>
+        <svg class="icon icon-to-light" aria-hidden="true"><use href="#icon-sun"/></svg>
+        <svg class="icon icon-to-dark" aria-hidden="true"><use href="#icon-moon"/></svg>
+      </button>
     </div>
   </nav>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero-section">
-      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-content">
         <div class="row align-items-center gy-4">
           <div class="col-lg-6 hero-copy">
             <h1>Meet the<br><span>Realme 7</span></h1>
             <p class="hero-description">Power meets style. Discover a smooth display, confident performance, and a camera built to capture more.</p>
-            <a href="#specs" class="btn btn-light hero-button">Explore the specs <span aria-hidden="true">↓</span></a>
+            <a href="#specs" class="btn hero-button">Explore the specs <span aria-hidden="true">↓</span></a>
           </div>
           <div class="col-lg-6 hero-product">
-            <img src="mist_white.png" class="hero-phone" alt="Realme 7 in Mist White, front and back view">
-            <span class="hero-caption">MIST WHITE · REALME 7</span>
+            <img src="mist_white.png" class="hero-phone" width="452" height="550" fetchpriority="high" alt="Realme 7 in Mist White, front and back view">
+            <span class="hero-caption">Mist White · Realme 7</span>
           </div>
         </div>
+
+        <h2 class="visually-hidden">Key specifications</h2>
+        <dl class="key-specs">
+          <div><dt>Display</dt><dd>90Hz FHD+</dd></div>
+          <div><dt>Processor</dt><dd>Helio G95</dd></div>
+          <div><dt>RAM</dt><dd>8GB</dd></div>
+          <div><dt>Storage</dt><dd>Up to 128GB</dd></div>
+          <div><dt>Battery</dt><dd>5000mAh</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -41,8 +73,8 @@
         <aside class="product-rail" aria-label="Realme 7 product image">
           <div class="sticky-product">
             <h2>Everyday power<br><span>Elevated</span></h2>
-            <img src="realme-7.png" class="specs-phone" alt="Realme 7 in Mist Blue, front and back view">
-            <p class="rail-note">MIST BLUE · REALME 7</p>
+            <img src="realme-7.png" class="specs-phone" width="500" height="500" loading="lazy" alt="Realme 7 in Mist Blue, front and back view">
+            <p class="rail-note">Mist Blue · Realme 7</p>
           </div>
         </aside>
 
@@ -52,91 +84,82 @@
 
           <ul class="nav nav-pills spec-tabs" id="specTabs" role="tablist" aria-label="Specification categories">
             <li class="nav-item" role="presentation">
-              <button class="nav-link active" id="display-tab" data-bs-toggle="pill" data-bs-target="#display-panel" type="button" role="tab" aria-controls="display-panel" aria-selected="true">Display</button>
+              <button class="nav-link active" id="display-tab" data-bs-toggle="pill" data-bs-target="#display-panel" type="button" role="tab" aria-controls="display-panel" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#icon-display"/></svg>Display</button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link" id="performance-tab" data-bs-toggle="pill" data-bs-target="#performance-panel" type="button" role="tab" aria-controls="performance-panel" aria-selected="false">Performance</button>
+              <button class="nav-link" id="performance-tab" data-bs-toggle="pill" data-bs-target="#performance-panel" type="button" role="tab" aria-controls="performance-panel" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#icon-performance"/></svg>Performance</button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link" id="camera-tab" data-bs-toggle="pill" data-bs-target="#camera-panel" type="button" role="tab" aria-controls="camera-panel" aria-selected="false">Camera</button>
+              <button class="nav-link" id="camera-tab" data-bs-toggle="pill" data-bs-target="#camera-panel" type="button" role="tab" aria-controls="camera-panel" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg>Camera</button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link" id="battery-tab" data-bs-toggle="pill" data-bs-target="#battery-panel" type="button" role="tab" aria-controls="battery-panel" aria-selected="false">Battery</button>
+              <button class="nav-link" id="battery-tab" data-bs-toggle="pill" data-bs-target="#battery-panel" type="button" role="tab" aria-controls="battery-panel" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#icon-battery"/></svg>Battery</button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link" id="essentials-tab" data-bs-toggle="pill" data-bs-target="#essentials-panel" type="button" role="tab" aria-controls="essentials-panel" aria-selected="false">Essentials</button>
+              <button class="nav-link" id="essentials-tab" data-bs-toggle="pill" data-bs-target="#essentials-panel" type="button" role="tab" aria-controls="essentials-panel" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="#icon-essentials"/></svg>Essentials</button>
             </li>
           </ul>
 
           <div class="tab-content" id="specTabsContent">
             <div class="tab-pane fade show active" id="display-panel" role="tabpanel" aria-labelledby="display-tab" tabindex="0">
-              <article class="spec-card">
-                <span class="spec-number">01</span>
-                <div><h3>90Hz Ultra Smooth Display</h3><p>Enjoy fluid motion and responsive scrolling on a high-refresh-rate screen.</p></div>
-                <span class="spec-value">90<span>Hz</span></span>
-              </article>
-              <article class="spec-card">
-                <span class="spec-number">02</span>
-                <div><h3>FHD+ Fullscreen</h3><p>Immerse yourself in crisp detail across the Full HD+ display.</p></div>
-                <span class="spec-value">FHD<span>+</span></span>
-              </article>
+              <div class="spec-group">
+                <h3>Display</h3>
+                <p>Fluid motion and crisp detail on a high-refresh-rate screen.</p>
+                <dl class="spec-list">
+                  <div><dt>Refresh rate</dt><dd>90Hz</dd></div>
+                  <div><dt>Resolution</dt><dd>Full HD+ (FHD+)</dd></div>
+                  <div><dt>Screen style</dt><dd>Fullscreen</dd></div>
+                </dl>
+              </div>
             </div>
 
             <div class="tab-pane fade" id="performance-panel" role="tabpanel" aria-labelledby="performance-tab" tabindex="0">
-              <article class="spec-card">
-                <span class="spec-number">01</span>
-                <div><h3>Helio G95 Gaming Processor</h3><p>CPU: Octa-core, up to 2.05GHz<br>GPU: ARM Mali-G76 MC4</p></div>
-                <span class="spec-value">G95</span>
-              </article>
-              <article class="spec-card">
-                <span class="spec-number">02</span>
-                <div><h3>Storage &amp; RAM</h3><p>64GB + 8GB<br>128GB + 8GB</p></div>
-                <span class="spec-value">8<span>GB</span></span>
-              </article>
+              <div class="spec-group">
+                <h3>Performance</h3>
+                <p>A gaming processor backed by 8GB of RAM.</p>
+                <dl class="spec-list">
+                  <div><dt>Processor</dt><dd>Helio G95</dd></div>
+                  <div><dt>CPU</dt><dd>Octa-core, up to 2.05GHz</dd></div>
+                  <div><dt>GPU</dt><dd>ARM Mali-G76 MC4</dd></div>
+                  <div><dt>RAM</dt><dd>8GB</dd></div>
+                  <div><dt>Storage</dt><dd>64GB or 128GB</dd></div>
+                </dl>
+              </div>
             </div>
 
             <div class="tab-pane fade" id="camera-panel" role="tabpanel" aria-labelledby="camera-tab" tabindex="0">
-              <article class="spec-card">
-                <span class="spec-number">01</span>
-                <div><h3>Sony 64MP Quad Camera</h3><p>Rear camera system for capturing detail from every angle.</p></div>
-                <span class="spec-value">64<span>MP</span></span>
-              </article>
-              <article class="spec-card">
-                <span class="spec-number">02</span>
-                <div><h3>Sony 16MP Wide-angle Camera</h3><p>Front camera designed for expressive selfies and video calls.</p></div>
-                <span class="spec-value">16<span>MP</span></span>
-              </article>
+              <div class="spec-group">
+                <h3>Camera</h3>
+                <p>Capture detail from every angle, plus expressive selfies and video calls.</p>
+                <dl class="spec-list">
+                  <div><dt>Rear camera</dt><dd>Sony 64MP quad camera</dd></div>
+                  <div><dt>Front camera</dt><dd>Sony 16MP wide-angle</dd></div>
+                </dl>
+              </div>
             </div>
 
             <div class="tab-pane fade" id="battery-panel" role="tabpanel" aria-labelledby="battery-tab" tabindex="0">
-              <article class="spec-card">
-                <span class="spec-number">01</span>
-                <div><h3>Massive Battery</h3><p>5000mAh (typ) capacity to keep you going throughout the day.</p></div>
-                <span class="spec-value">5000<span>mAh</span></span>
-              </article>
-              <article class="spec-card">
-                <span class="spec-number">02</span>
-                <div><h3>30W Dart Charge</h3><p>Power up quickly with 30W Dart Charge support.</p></div>
-                <span class="spec-value">30<span>W</span></span>
-              </article>
+              <div class="spec-group">
+                <h3>Battery</h3>
+                <p>Capacity to keep you going throughout the day.</p>
+                <dl class="spec-list">
+                  <div><dt>Capacity</dt><dd>5000mAh (typ)</dd></div>
+                  <div><dt>Fast charging</dt><dd>30W Dart Charge</dd></div>
+                </dl>
+              </div>
             </div>
 
             <div class="tab-pane fade" id="essentials-panel" role="tabpanel" aria-labelledby="essentials-tab" tabindex="0">
-              <article class="spec-card">
-                <span class="spec-number">01</span>
-                <div><h3>Colorways</h3><p>Mist Blue, Mist White</p></div>
-                <span class="spec-value">02</span>
-              </article>
-              <article class="spec-card">
-                <span class="spec-number">02</span>
-                <div><h3>SIM &amp; Storage Expansion</h3><p>2 SIM slots + 1 MicroSD slot</p></div>
-                <span class="spec-value">3<span>slots</span></span>
-              </article>
-              <article class="spec-card">
-                <span class="spec-number">03</span>
-                <div><h3>Operating System</h3><p>Realme UI, based on Android 10</p></div>
-                <span class="spec-value">UI</span>
-              </article>
+              <div class="spec-group">
+                <h3>Essentials</h3>
+                <p>Colors, expansion, and software.</p>
+                <dl class="spec-list">
+                  <div><dt>Colors</dt><dd>Mist Blue, Mist White</dd></div>
+                  <div><dt>SIM slots</dt><dd>2</dd></div>
+                  <div><dt>Expandable storage</dt><dd>1 MicroSD slot</dd></div>
+                  <div><dt>Operating system</dt><dd>Realme UI, based on Android 10</dd></div>
+                </dl>
+              </div>
             </div>
           </div>
         </div>
@@ -153,6 +176,26 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function setTheme(theme) {
+      root.dataset.bsTheme = theme;
+      themeToggle.setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`);
+      themeColor.content = theme === 'light' ? '#f5f7fb' : '#0b1019';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const theme = root.dataset.bsTheme === 'light' ? 'dark' : 'light';
+      setTheme(theme);
+      try { localStorage.setItem('theme', theme); } catch (error) { /* The choice lasts for this visit only. */ }
+    });
+
+    setTheme(root.dataset.bsTheme);
+    themeToggle.hidden = false;
+  </script>
 </body>
 
 </html>
